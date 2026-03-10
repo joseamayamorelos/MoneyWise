@@ -1,0 +1,38 @@
+.form-section {
+    margin-bottom: var(--mw-spacing-md);
+
+    ion-segment {
+        margin-bottom: var(--mw-spacing-sm);
+    }
+
+    ion-item {
+        --background: var(--ion-color-light);
+        --border-radius: var(--mw-radius-md);
+        --padding-start: 12px;
+        margin-bottom: 4px;
+
+        ion-icon[slot="start"] {
+            margin-right: 8px;
+            color: var(--ion-color-medium);
+        }
+    }
+}
+
+.error-message {
+    color: var(--ion-color-danger);
+    font-size: var(--mw-font-size-xs);
+    padding: 4px 16px 0;
+}
+
+ion-segment {
+    --background: var(--ion-color-light);
+    border-radius: var(--mw-radius-md);
+}
+
+.section-label {
+    font-size: var(--mw-font-size-sm);
+    font-weight: 600;
+    color: var(--ion-color-medium);
+    margin-bottom: var(--mw-spacing-sm);
+    padding-left: 4px;
+}

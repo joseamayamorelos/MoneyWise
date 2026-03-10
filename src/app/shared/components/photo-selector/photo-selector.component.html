@@ -1,0 +1,24 @@
+<div class="photo-selector">
+    <!-- No photo selected: show picker button -->
+    <ng-container *ngIf="!photoUrl; else photoPreview">
+        <button class="picker-button" type="button" (click)="selectPhoto()">
+            <ion-icon name="camera-outline"></ion-icon>
+            <span>Agregar comprobante</span>
+        </button>
+    </ng-container>
+
+    <!-- Photo selected: show preview with remove option -->
+    <ng-template #photoPreview>
+        <div class="preview-container">
+            <img [src]="photoUrl" alt="Comprobante" class="preview-image" (click)="selectPhoto()" />
+            <ion-button class="remove-button" fill="solid" color="danger" size="small" shape="round"
+                (click)="removePhoto()">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+            <ion-button class="change-button" fill="solid" color="light" size="small" shape="round"
+                (click)="selectPhoto()">
+                <ion-icon slot="icon-only" name="camera-outline"></ion-icon>
+            </ion-button>
+        </div>
+    </ng-template>
+</div>

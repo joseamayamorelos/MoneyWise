@@ -1,0 +1,4 @@
+<span class="amount" [class.income]="type === 'income'" [class.expense]="type === 'expense'"
+    [class.size-sm]="size === 'sm'" [class.size-md]="size === 'md'" [class.size-lg]="size === 'lg'">
+    {{ sign }}{{ amount | currencyFormat }}
+</span>

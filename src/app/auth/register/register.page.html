@@ -1,0 +1,51 @@
+<ion-content class="auth-shell auth-shell--register" [fullscreen]="true">
+    <div class="auth-shell__gradient"></div>
+
+    <div class="auth-shell__container">
+        <header class="auth-shell__header">
+            <div class="auth-shell__badge">
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
+            </div>
+            <div class="auth-shell__title-block">
+                <h1 class="auth-shell__title">Crea tu espacio</h1>
+                <p class="auth-shell__subtitle">Configura tu cuenta en segundos</p>
+            </div>
+        </header>
+
+        <section class="auth-shell__card">
+            <h2 class="auth-shell__card-title">Registro</h2>
+            <p class="auth-shell__card-caption">Guarda y sigue tus ingresos y gastos</p>
+
+            <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="auth-shell__form">
+                <div class="auth-shell__fields">
+                    <app-input-field [formGroup]="registerForm" controlName="name" type="text"
+                        placeholder="Nombre completo" icon="person-outline"
+                        [errors]="{ required: 'El nombre es obligatorio.', minlength: 'Mínimo 2 caracteres.' }">
+                    </app-input-field>
+
+                    <app-input-field [formGroup]="registerForm" controlName="email" type="email"
+                        placeholder="Correo electrónico" icon="mail-outline" autocomplete="email"
+                        [errors]="{ required: 'El correo es obligatorio.', email: 'Ingresa un correo válido.' }">
+                    </app-input-field>
+
+                    <app-password-field [formGroup]="registerForm" controlName="password" placeholder="Contraseña"
+                        [errors]="{ required: 'La contraseña es obligatoria.', minlength: 'Mínimo 6 caracteres.' }">
+                    </app-password-field>
+                </div>
+
+                <ion-button expand="block" type="submit" class="auth-shell__primary-btn" shape="round">
+                    Crear cuenta
+                </ion-button>
+            </form>
+        </section>
+
+        <footer class="auth-shell__footer">
+            <p class="auth-shell__footer-text">
+                ¿Ya tienes cuenta?
+                <button type="button" class="auth-shell__link" (click)="goToLogin()">
+                    Inicia sesión
+                </button>
+            </p>
+        </footer>
+    </div>
+</ion-content>

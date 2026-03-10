@@ -1,0 +1,23 @@
+<ion-item button (click)="onClick()" detail="true" class="transaction-item">
+    <ion-avatar slot="start" class="category-icon-wrapper"
+        [style.background-color]="transaction.category | categoryColor">
+        <ion-icon [name]="transaction.category | categoryIcon"></ion-icon>
+    </ion-avatar>
+
+    <ion-label>
+        <h2 class="transaction-description">
+            {{ transaction.description || (transaction.category | categoryLabel) }}
+        </h2>
+        <p class="transaction-date">{{ transaction.date | dateFormat }}</p>
+    </ion-label>
+
+    <div slot="end" class="transaction-end">
+        <div class="transaction-amount" [class.income]="transaction.type === 'income'"
+            [class.expense]="transaction.type === 'expense'">
+            {{ transaction.type === 'income' ? '+' : '-' }}{{ transaction.amount | currencyFormat }}
+        </div>
+        <ion-thumbnail *ngIf="transaction.receipt" class="receipt-thumbnail">
+            <ion-img [src]="transaction.receipt" alt="Comprobante"></ion-img>
+        </ion-thumbnail>
+    </div>
+</ion-item>

@@ -1,0 +1,9 @@
+<ion-item [disabled]="disabled">
+    <ion-select [label]="label" labelPlacement="floating" [value]="value" (ionChange)="onChange($event)"
+        interface="action-sheet">
+        <ion-select-option *ngFor="let opt of options" [value]="opt.value">
+            {{ opt.label }}
+        </ion-select-option>
+    </ion-select>
+</ion-item>
+<ion-note color="danger" *ngIf="error" class="error-note">{{ error }}</ion-note>

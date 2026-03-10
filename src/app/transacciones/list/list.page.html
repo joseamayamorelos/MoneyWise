@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+        <ion-title>Transacciones</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+        <ion-refresher-content></ion-refresher-content>
+    </ion-refresher>
+
+    <ion-header collapse="condense">
+        <ion-toolbar>
+            <ion-title size="large">Transacciones</ion-title>
+        </ion-toolbar>
+    </ion-header>
+
+    <app-filter-bar (filterChange)="onFilterChange($event)"></app-filter-bar>
+
+    <ng-container *ngIf="hasTransactions; else emptyList">
+        <ng-container
+            *ngIf="(transactions | searchByText: activeSearchText | filterByType: activeType | filterByCategory: activeCategory) as filtered">
+
+            <div class="transactions-list" *ngIf="filtered.length > 0; else noResults">
+                <ion-list lines="none">
+                    <app-transaction-item *ngFor="let txn of filtered" [transaction]="txn"
+                        (itemClick)="viewDetail($event)">
+                    </app-transaction-item>
+                </ion-list>
+            </div>
+
+            <ng-template #noResults>
+                <app-empty-state message="No hay transacciones que coincidan con los filtros aplicados."
+                    icon="search-outline">
+                </app-empty-state>
+            </ng-template>
+        </ng-container>
+    </ng-container>
+
+    <ng-template #emptyList>
+        <app-empty-state message="No tienes transacciones registradas." icon="receipt-outline"
+            action="Agregar Transacción" (onAction)="openAddModal()">
+        </app-empty-state>
+    </ng-template>
+
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+        <ion-fab-button (click)="openAddModal()">
+            <ion-icon name="add"></ion-icon>
+        </ion-fab-button>
+    </ion-fab>
+</ion-content>

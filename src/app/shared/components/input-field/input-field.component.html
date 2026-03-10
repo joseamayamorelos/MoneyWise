@@ -1,0 +1,10 @@
+<div [formGroup]="formGroup">
+    <ion-item lines="none" class="input-item">
+        <ion-icon *ngIf="icon" [name]="icon" slot="start"></ion-icon>
+        <ion-input [formControlName]="controlName" [type]="type" [placeholder]="placeholder"
+            [autocomplete]="autocomplete"></ion-input>
+    </ion-item>
+    <div class="error-message" *ngIf="showErrors && activeError">
+        <span>{{ activeError }}</span>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+.dashboard-content {
+    padding: var(--mw-spacing-sm) var(--mw-spacing-sm) var(--mw-spacing-xl);
+}
+
+.section-label {
+    font-size: var(--mw-font-size-sm);
+    font-weight: var(--mw-font-weight-semibold);
+    color: var(--ion-color-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: var(--mw-spacing-sm) var(--mw-spacing-md) 0;
+}
+
+.breakdown-card {
+    margin-top: var(--mw-spacing-sm) !important;
+}

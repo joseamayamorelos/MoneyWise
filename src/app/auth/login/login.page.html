@@ -1,0 +1,46 @@
+<ion-content class="auth-shell auth-shell--login" [fullscreen]="true">
+    <div class="auth-shell__gradient"></div>
+
+    <div class="auth-shell__container">
+        <header class="auth-shell__header">
+            <div class="auth-shell__badge">
+                <ion-icon name="sparkles-outline"></ion-icon>
+            </div>
+            <div class="auth-shell__title-block">
+                <h1 class="auth-shell__title">MoneyWise</h1>
+                <p class="auth-shell__subtitle">Finanzas diarias</p>
+            </div>
+        </header>
+
+        <section class="auth-shell__card">
+            <h2 class="auth-shell__card-title">Inicia sesión</h2>
+            <p class="auth-shell__card-caption">Accede a tu panel de control financiero</p>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-shell__form">
+                <div class="auth-shell__fields">
+                    <app-input-field [formGroup]="loginForm" controlName="email" type="email"
+                        placeholder="Correo electrónico" icon="mail-outline" autocomplete="email"
+                        [errors]="{ required: 'El correo es obligatorio.', email: 'Ingresa un correo válido.' }">
+                    </app-input-field>
+
+                    <app-password-field [formGroup]="loginForm" controlName="password" placeholder="Contraseña"
+                        [errors]="{ required: 'La contraseña es obligatoria.', minlength: 'Mínimo 6 caracteres.' }">
+                    </app-password-field>
+                </div>
+
+                <ion-button expand="block" type="submit" class="auth-shell__primary-btn" shape="round">
+                    Entrar
+                </ion-button>
+            </form>
+        </section>
+
+        <footer class="auth-shell__footer">
+            <p class="auth-shell__footer-text">
+                ¿No tienes cuenta?
+                <button type="button" class="auth-shell__link" (click)="goToRegister()">
+                    Crear una cuenta
+                </button>
+            </p>
+        </footer>
+    </div>
+</ion-content>

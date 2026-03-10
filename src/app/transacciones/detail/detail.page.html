@@ -1,0 +1,15 @@
+<ion-header [translucent]="true">
+    <ion-toolbar [color]="toolbarColor">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/tabs/transacciones" text="Volver"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Detalle</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <ng-container *ngIf="transaction">
+        <app-transaction-detail [transaction]="transaction" (onEdit)="openEditModal()" (onDelete)="confirmDelete()">
+        </app-transaction-detail>
+    </ng-container>
+</ion-content>

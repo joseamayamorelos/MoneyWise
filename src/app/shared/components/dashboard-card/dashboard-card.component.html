@@ -1,0 +1,11 @@
+<ion-card class="mw-card dashboard-card" [ngClass]="[bgClass, 'layout-' + layout]">
+    <ion-card-content class="card-body">
+        <div class="card-icon" [ngClass]="bgClass">
+            <ion-icon [name]="icon"></ion-icon>
+        </div>
+        <div class="card-info">
+            <p class="card-title">{{ title }}</p>
+            <h2 class="card-amount" [ngClass]="colorClass">{{ amount | currencyFormat }}</h2>
+        </div>
+    </ion-card-content>
+</ion-card>

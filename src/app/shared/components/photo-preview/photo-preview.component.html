@@ -1,0 +1,11 @@
+<ion-thumbnail *ngIf="size === 'small'" (click)="onClick()" class="preview-thumbnail">
+    <ion-img [src]="src" alt="Comprobante"></ion-img>
+</ion-thumbnail>
+
+<ion-avatar *ngIf="size === 'medium'" (click)="onClick()" class="preview-avatar">
+    <ion-img [src]="src" alt="Comprobante"></ion-img>
+</ion-avatar>
+
+<div *ngIf="size === 'large'" (click)="onClick()" class="preview-large">
+    <ion-img [src]="src" alt="Comprobante"></ion-img>
+</div>

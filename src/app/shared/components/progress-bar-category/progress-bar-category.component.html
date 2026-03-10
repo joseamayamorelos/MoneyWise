@@ -1,0 +1,10 @@
+<div class="category-row">
+    <div class="category-info">
+        <span class="category-name">{{ category }}</span>
+        <span class="category-amount">{{ amount | currencyFormat }}</span>
+    </div>
+    <div class="progress-wrapper">
+        <ion-progress-bar [value]="progressValue" [style.--progress-background]="color"></ion-progress-bar>
+        <span class="percentage-label">{{ percentage | number:'1.0-1' }}%</span>
+    </div>
+</div>

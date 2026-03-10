@@ -1,0 +1,68 @@
+<div class="detail-container" *ngIf="transaction">
+    <div class="detail-header">
+        <app-category-badge [category]="transaction.category" size="lg"></app-category-badge>
+        <app-amount-display [amount]="transaction.amount" [type]="transaction.type" size="lg"></app-amount-display>
+        <span class="detail-type-label" [class.income]="transaction.type === 'income'"
+            [class.expense]="transaction.type === 'expense'">
+            {{ typeLabel }}
+        </span>
+    </div>
+
+    <ion-card class="mw-card">
+        <ion-card-content>
+            <ion-grid>
+                <ion-row>
+                    <ion-col size="12">
+                        <ion-list lines="none">
+                            <ion-item>
+                                <app-category-icon [category]="transaction.category" size="small"
+                                    slot="start"></app-category-icon>
+                                <ion-label>
+                                    <p>Categoría</p>
+                                    <h3>{{ categoryLabel }}</h3>
+                                </ion-label>
+                            </ion-item>
+                            <ion-item>
+                                <ion-icon name="calendar-outline" slot="start" color="medium"></ion-icon>
+                                <ion-label>
+                                    <p>Fecha</p>
+                                    <h3>{{ transaction.date | dateFormat }}</h3>
+                                </ion-label>
+                            </ion-item>
+                            <ion-item *ngIf="transaction.description">
+                                <ion-icon name="document-text-outline" slot="start" color="medium"></ion-icon>
+                                <ion-label class="ion-text-wrap">
+                                    <p>Descripción</p>
+                                    <h3>{{ transaction.description }}</h3>
+                                </ion-label>
+                            </ion-item>
+                        </ion-list>
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+        </ion-card-content>
+    </ion-card>
+
+    <ion-card class="mw-card" *ngIf="transaction.receipt">
+        <ion-card-header>
+            <ion-card-subtitle>
+                <ion-icon name="camera-outline"></ion-icon>
+                Comprobante
+            </ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+            <app-photo-preview [src]="transaction.receipt" size="large" (photoClick)="openPhoto()"></app-photo-preview>
+        </ion-card-content>
+    </ion-card>
+
+    <div class="detail-actions">
+        <ion-button expand="block" fill="outline" color="primary" (click)="editTransaction()">
+            <ion-icon slot="start" name="create-outline"></ion-icon>
+            Editar
+        </ion-button>
+        <ion-button expand="block" fill="outline" color="danger" (click)="deleteTransaction()">
+            <ion-icon slot="start" name="trash-outline"></ion-icon>
+            Eliminar
+        </ion-button>
+    </div>
+</div>

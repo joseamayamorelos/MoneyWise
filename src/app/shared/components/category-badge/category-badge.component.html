@@ -1,0 +1,5 @@
+<div class="badge" [class.size-sm]="size === 'sm'" [class.size-md]="size === 'md'" [class.size-lg]="size === 'lg'"
+    [style.background-color]="category | categoryColor">
+    <ion-icon [name]="category | categoryIcon"></ion-icon>
+    <span *ngIf="showLabel" class="badge-label">{{ category | categoryLabel }}</span>
+</div>

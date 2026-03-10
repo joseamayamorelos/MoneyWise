@@ -1,0 +1,61 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+        <ion-title>Dashboard</ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="logout()">
+                <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+        <ion-refresher-content></ion-refresher-content>
+    </ion-refresher>
+
+    <ion-header collapse="condense">
+        <ion-toolbar>
+            <ion-title size="large">Hola, {{ userName }}</ion-title>
+        </ion-toolbar>
+    </ion-header>
+
+    <div class="dashboard-content" *ngIf="hasTransactions; else emptyDashboard">
+        <div class="section-label">{{ currentMonth | monthName }} {{ currentYear }}</div>
+
+        <ion-grid>
+            <ion-row>
+                <ion-col size="12">
+                    <app-dashboard-card title="Saldo Actual" [amount]="summary.currentBalance" type="balance"
+                        icon="wallet-outline"></app-dashboard-card>
+                </ion-col>
+            </ion-row>
+            <ion-row>
+                <ion-col size="6">
+                    <app-dashboard-card title="Ingresos" [amount]="summary.totalMonthlyIncome" type="income"
+                        icon="trending-up-outline" layout="column"></app-dashboard-card>
+                </ion-col>
+                <ion-col size="6">
+                    <app-dashboard-card title="Gastos" [amount]="summary.totalMonthlyExpenses" type="expense"
+                        icon="trending-down-outline" layout="column"></app-dashboard-card>
+                </ion-col>
+            </ion-row>
+        </ion-grid>
+
+        <div class="expenses-breakdown" *ngIf="summary.expensesByCategory.length > 0">
+            <h3 class="mw-section-title">Gastos por Categoría</h3>
+            <ion-card class="mw-card breakdown-card">
+                <ion-card-content>
+                    <app-progress-bar-category *ngFor="let cat of summary.expensesByCategory" [category]="cat.category"
+                        [percentage]="cat.percentage" [color]="cat.color"
+                        [amount]="cat.amount"></app-progress-bar-category>
+                </ion-card-content>
+            </ion-card>
+        </div>
+    </div>
+
+    <ng-template #emptyDashboard>
+        <app-empty-state message="Aún no tienes transacciones registradas." icon="bar-chart-outline"
+            action="Agregar Transacción" (onAction)="goToAddTransaction()"></app-empty-state>
+    </ng-template>
+</ion-content>

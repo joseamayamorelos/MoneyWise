@@ -1,0 +1,26 @@
+<ion-header>
+    <ion-toolbar color="dark">
+        <ion-title>Comprobante</ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="close()">
+                <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="gallery-content ion-text-center">
+    <div class="gallery-container">
+        <img [src]="currentPhoto" alt="Comprobante" class="gallery-image" />
+    </div>
+
+    <div class="gallery-nav" *ngIf="fotos.length > 1">
+        <ion-button fill="clear" (click)="prev()" [disabled]="currentIndex === 0">
+            <ion-icon slot="icon-only" name="chevron-back-outline"></ion-icon>
+        </ion-button>
+        <span class="gallery-counter">{{ currentIndex + 1 }} / {{ fotos.length }}</span>
+        <ion-button fill="clear" (click)="next()" [disabled]="currentIndex === fotos.length - 1">
+            <ion-icon slot="icon-only" name="chevron-forward-outline"></ion-icon>
+        </ion-button>
+    </div>
+</ion-content>

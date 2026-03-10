@@ -1,0 +1,32 @@
+<div class="filter-bar">
+    <!-- Search input -->
+    <ion-searchbar [value]="searchText" (ionInput)="onSearchChange($event)" placeholder="Buscar transacciones..."
+        [animated]="true" debounce="300">
+    </ion-searchbar>
+
+    <div class="filter-row">
+        <!-- Type filter segment -->
+        <ion-segment [value]="selectedType" (ionChange)="onTypeChange($event)" class="type-segment">
+            <ion-segment-button *ngFor="let opt of typeOptions" [value]="opt.value">
+                <ion-label>{{ opt.label }}</ion-label>
+            </ion-segment-button>
+        </ion-segment>
+    </div>
+
+    <div class="filter-row category-row" *ngIf="showCategoryFilter">
+        <!-- Category filter -->
+        <ion-select [value]="selectedCategory" (ionChange)="onCategoryChange($event)" interface="action-sheet"
+            [interfaceOptions]="{ header: 'Filtrar por categoría' }" class="category-select">
+            <ion-select-option value="all">Todas las categorías</ion-select-option>
+            <ion-select-option *ngFor="let cat of categories" [value]="cat.value">
+                {{ cat.label }}
+            </ion-select-option>
+        </ion-select>
+
+        <!-- Clear filters button -->
+        <ion-button *ngIf="hasActiveFilters" fill="clear" size="small" color="medium" (click)="clearFilters()">
+            <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+            Limpiar
+        </ion-button>
+    </div>
+</div>

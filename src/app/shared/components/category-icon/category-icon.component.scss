@@ -1,0 +1,28 @@
+.category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+
+    ion-icon {
+        color: #fff;
+    }
+
+    &.size-small {
+        width: 32px;
+        height: 32px;
+
+        ion-icon {
+            font-size: 16px;
+        }
+    }
+
+    &.size-medium {
+        width: 48px;
+        height: 48px;
+
+        ion-icon {
+            font-size: 24px;
+        }
+    }
+}

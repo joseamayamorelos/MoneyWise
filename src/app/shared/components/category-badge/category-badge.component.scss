@@ -1,0 +1,43 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: var(--mw-radius-full);
+    color: #fff;
+    font-weight: 600;
+
+    ion-icon {
+        color: #fff;
+    }
+
+    &.size-sm {
+        padding: 4px 8px;
+        font-size: var(--mw-font-size-xs);
+
+        ion-icon {
+            font-size: 14px;
+        }
+    }
+
+    &.size-md {
+        padding: 6px 12px;
+        font-size: var(--mw-font-size-sm);
+
+        ion-icon {
+            font-size: 18px;
+        }
+    }
+
+    &.size-lg {
+        padding: 10px 16px;
+        font-size: var(--mw-font-size-md);
+
+        ion-icon {
+            font-size: 24px;
+        }
+    }
+}
+
+.badge-label {
+    text-transform: capitalize;
+}

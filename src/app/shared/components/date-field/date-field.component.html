@@ -1,0 +1,13 @@
+<ion-item>
+    <ion-icon name="calendar-outline" slot="start"></ion-icon>
+    <ion-label>{{ label }}</ion-label>
+    <ion-datetime-button [datetime]="dateId"></ion-datetime-button>
+</ion-item>
+<ion-modal [keepContentsMounted]="true">
+    <ng-template>
+        <ion-datetime [id]="dateId" [value]="value" (ionChange)="onChange($event)" presentation="date-time"
+            [preferWheel]="false" [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar">
+        </ion-datetime>
+    </ng-template>
+</ion-modal>
+<ion-note color="danger" *ngIf="error" class="error-note">{{ error }}</ion-note>

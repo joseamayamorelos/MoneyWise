@@ -1,0 +1,7 @@
+<div class="mw-empty-state">
+    <ion-icon [name]="icon"></ion-icon>
+    <p>{{ message }}</p>
+    <ion-button *ngIf="action" fill="outline" (click)="onAction.emit()">
+        {{ action }}
+    </ion-button>
+</div>

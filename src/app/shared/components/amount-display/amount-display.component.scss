@@ -1,0 +1,23 @@
+.amount {
+    font-weight: 700;
+
+    &.income {
+        color: var(--mw-color-income);
+    }
+
+    &.expense {
+        color: var(--mw-color-expense);
+    }
+
+    &.size-sm {
+        font-size: var(--mw-font-size-sm);
+    }
+
+    &.size-md {
+        font-size: var(--mw-font-size-lg);
+    }
+
+    &.size-lg {
+        font-size: var(--mw-font-size-xl);
+    }
+}

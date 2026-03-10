@@ -1,0 +1,59 @@
+.transaction-item {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --inner-padding-end: 0;
+    margin-bottom: 4px;
+}
+
+.category-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    --border-radius: var(--mw-radius-md);
+    margin-right: 12px;
+
+    ion-icon {
+        font-size: 20px;
+        color: #fff;
+    }
+}
+
+.transaction-end {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.receipt-thumbnail {
+    --size: 28px;
+    width: 28px;
+    height: 28px;
+    --border-radius: var(--mw-radius-sm);
+}
+
+.transaction-description {
+    font-weight: 600;
+    font-size: var(--mw-font-size-md) !important;
+}
+
+.transaction-date {
+    font-size: var(--mw-font-size-sm) !important;
+    color: var(--ion-color-medium);
+}
+
+.transaction-amount {
+    font-weight: 700;
+    font-size: var(--mw-font-size-md);
+    padding-right: 8px;
+
+    &.income {
+        color: var(--mw-color-income);
+    }
+
+    &.expense {
+        color: var(--mw-color-expense);
+    }
+}

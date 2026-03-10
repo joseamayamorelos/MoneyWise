@@ -1,0 +1,119 @@
+:root {
+    /* Paleta base para dark theme moderno */
+    --ion-color-primary: #4f46e5;
+    --ion-color-primary-rgb: 79, 70, 229;
+    --ion-color-primary-contrast: #f9fafb;
+    --ion-color-primary-contrast-rgb: 249, 250, 251;
+    --ion-color-primary-shade: #4338ca;
+    --ion-color-primary-tint: #6366f1;
+
+    --ion-color-secondary: #0ea5e9;
+    --ion-color-secondary-rgb: 14, 165, 233;
+    --ion-color-secondary-contrast: #0b1120;
+    --ion-color-secondary-contrast-rgb: 11, 17, 32;
+    --ion-color-secondary-shade: #0284c7;
+    --ion-color-secondary-tint: #38bdf8;
+
+    --ion-color-tertiary: #22c55e;
+    --ion-color-tertiary-rgb: 34, 197, 94;
+    --ion-color-tertiary-contrast: #0b1120;
+    --ion-color-tertiary-contrast-rgb: 11, 17, 32;
+    --ion-color-tertiary-shade: #16a34a;
+    --ion-color-tertiary-tint: #4ade80;
+
+    --ion-color-success: #22c55e;
+    --ion-color-success-rgb: 34, 197, 94;
+    --ion-color-success-contrast: #0b1120;
+    --ion-color-success-contrast-rgb: 11, 17, 32;
+    --ion-color-success-shade: #16a34a;
+    --ion-color-success-tint: #4ade80;
+
+    --ion-color-warning: #fbbf24;
+    --ion-color-warning-rgb: 251, 191, 36;
+    --ion-color-warning-contrast: #0b1120;
+    --ion-color-warning-contrast-rgb: 11, 17, 32;
+    --ion-color-warning-shade: #d97706;
+    --ion-color-warning-tint: #facc15;
+
+    --ion-color-danger: #ef4444;
+    --ion-color-danger-rgb: 239, 68, 68;
+    --ion-color-danger-contrast: #0b1120;
+    --ion-color-danger-contrast-rgb: 11, 17, 32;
+    --ion-color-danger-shade: #dc2626;
+    --ion-color-danger-tint: #f97373;
+
+    --ion-color-medium: #64748b;
+    --ion-color-medium-rgb: 100, 116, 139;
+    --ion-color-medium-contrast: #0b1120;
+    --ion-color-medium-contrast-rgb: 11, 17, 32;
+    --ion-color-medium-shade: #475569;
+    --ion-color-medium-tint: #94a3b8;
+
+    --ion-color-light: #e5e7eb;
+    --ion-color-light-rgb: 229, 231, 235;
+    --ion-color-light-contrast: #020617;
+    --ion-color-light-contrast-rgb: 2, 6, 23;
+    --ion-color-light-shade: #d1d5db;
+    --ion-color-light-tint: #f3f4f6;
+
+    /* Colores de dominio para ingresos/gastos/saldo en modo oscuro */
+    --mw-color-income: #22c55e;
+    --mw-color-income-rgb: 34, 197, 94;
+    --mw-color-income-bg: rgba(34, 197, 94, 0.18);
+
+    --mw-color-expense: #f97316;
+    --mw-color-expense-rgb: 249, 115, 22;
+    --mw-color-expense-bg: rgba(249, 115, 22, 0.18);
+
+    --mw-color-balance: #38bdf8;
+    --mw-color-balance-rgb: 56, 189, 248;
+    --mw-color-balance-bg: rgba(56, 189, 248, 0.18);
+
+    /* Colores por categoría, reimaginados para dark theme */
+    --mw-category-food: #fb7185;
+    --mw-category-transport: #22d3ee;
+    --mw-category-housing: #4ade80;
+    --mw-category-health: #a855f7;
+    --mw-category-entertainment: #facc15;
+    --mw-category-salary: #38bdf8;
+    --mw-category-other: #9ca3af;
+
+    /* Escala tipográfica y pesos revisados */
+    --mw-font-size-xs: 0.75rem;
+    --mw-font-size-sm: 0.875rem;
+    --mw-font-size-md: 1rem;
+    --mw-font-size-lg: 1.25rem;
+    --mw-font-size-xl: 1.5rem;
+    --mw-font-size-2xl: 2rem;
+    --mw-font-weight-regular: 400;
+    --mw-font-weight-medium: 500;
+    --mw-font-weight-semibold: 600;
+    --mw-font-weight-bold: 700;
+
+    /* Espaciado y radios más suaves, pensados para móvil */
+    --mw-spacing-xs: 4px;
+    --mw-spacing-sm: 8px;
+    --mw-spacing-md: 16px;
+    --mw-spacing-lg: 20px;
+    --mw-spacing-xl: 28px;
+    --mw-spacing-2xl: 40px;
+
+    --mw-radius-sm: 10px;
+    --mw-radius-md: 16px;
+    --mw-radius-lg: 22px;
+    --mw-radius-xl: 28px;
+    --mw-radius-full: 999px;
+
+    /* Sombras adaptadas a fondos oscuros */
+    --mw-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.6);
+    --mw-shadow-md: 0 10px 30px rgba(15, 23, 42, 0.75);
+    --mw-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.9);
+
+    /* Fondo principal y superficies en modo oscuro */
+    --ion-background-color: #020617;
+    --ion-background-color-rgb: 2, 6, 23;
+    --ion-toolbar-background: #020617;
+    --ion-card-background: #020617;
+    --ion-item-background: #020617;
+    --ion-tab-bar-background: #020617;
+}

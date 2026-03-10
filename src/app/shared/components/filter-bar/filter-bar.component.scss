@@ -1,0 +1,49 @@
+.filter-bar {
+    padding: 0 var(--mw-spacing-sm) var(--mw-spacing-sm);
+    background: var(--ion-toolbar-background, var(--ion-background-color));
+
+    ion-searchbar {
+        --border-radius: var(--mw-radius-md);
+        --box-shadow: none;
+        --background: var(--ion-color-light);
+        padding-inline: 0;
+        padding-bottom: var(--mw-spacing-xs);
+    }
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: var(--mw-spacing-sm);
+    margin-bottom: var(--mw-spacing-xs);
+}
+
+.type-segment {
+    flex: 1;
+    --background: var(--ion-color-light);
+    border-radius: var(--mw-radius-md);
+
+    ion-segment-button {
+        --indicator-height: 3px;
+        font-size: var(--mw-font-size-sm);
+        min-height: 36px;
+    }
+}
+
+.category-row {
+    padding: 0 2px;
+}
+
+.category-select {
+    flex: 1;
+    --background: var(--ion-color-light);
+    --border-radius: var(--mw-radius-md);
+    --padding-start: 12px;
+    --padding-end: 8px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    border-radius: var(--mw-radius-md);
+    background: var(--ion-color-light);
+    font-size: var(--mw-font-size-sm);
+    max-width: calc(100% - 96px);
+}

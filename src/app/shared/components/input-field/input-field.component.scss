@@ -1,0 +1,20 @@
+.input-item {
+    --background: var(--ion-card-background);
+    --border-radius: var(--mw-radius-md);
+    --padding-start: var(--mw-spacing-md);
+    --padding-end: var(--mw-spacing-sm);
+    margin-bottom: var(--mw-spacing-sm);
+    box-shadow: var(--mw-shadow-sm);
+
+    ion-icon[slot="start"] {
+        color: var(--ion-color-medium);
+        margin-right: var(--mw-spacing-sm);
+    }
+}
+
+.error-message {
+    color: var(--ion-color-danger);
+    font-size: var(--mw-font-size-xs);
+    padding: 0 var(--mw-spacing-md);
+    margin-bottom: var(--mw-spacing-xs);
+}

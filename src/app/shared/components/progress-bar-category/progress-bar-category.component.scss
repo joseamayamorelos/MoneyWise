@@ -1,0 +1,41 @@
+.category-row {
+    margin-bottom: var(--mw-spacing-md);
+}
+
+.category-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--mw-spacing-xs);
+}
+
+.category-name {
+    font-size: var(--mw-font-size-sm);
+    font-weight: var(--mw-font-weight-medium);
+}
+
+.category-amount {
+    font-size: var(--mw-font-size-sm);
+    font-weight: var(--mw-font-weight-semibold);
+    color: var(--mw-color-expense);
+}
+
+.progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--mw-spacing-sm);
+
+    ion-progress-bar {
+        flex: 1;
+        --background: var(--ion-color-light);
+        border-radius: var(--mw-radius-sm);
+        height: 8px;
+    }
+}
+
+.percentage-label {
+    font-size: var(--mw-font-size-xs);
+    color: var(--ion-color-medium);
+    min-width: 40px;
+    text-align: right;
+}
